@@ -36,7 +36,7 @@ public class ReviewController {
         if (user.getId() != userId) {
             return ResponseEntity.badRequest().build();
         }
-        log.info("Review Controller: User {} requested a review with id {}", user.getEmail(), reviewId);
+        log.info("Review Controller: User {} requested a review with id {}", user.getEmail().replaceAll("[${}]", ""), reviewId);
         ReviewResponse reviewResponse = reviewFacade.getReviewById(reviewId);
         return ResponseEntity.ok(reviewResponse);
     }
@@ -53,7 +53,7 @@ public class ReviewController {
         if (user.getId() != userId) {
             return ResponseEntity.badRequest().build();
         }
-        log.info("Review Controller: User:" + user.getEmail() + "requested an update for review with id: " + reviewId + " and text:" + updateReviewRequest.getReviewText());
+        log.info("Review Controller: User:" + user.getEmail().replaceAll("[${}]", "") + "requested an update for review with id: " + reviewId + " and text:" + updateReviewRequest.getReviewText());
         ReviewResponse reviewResponse = reviewFacade.updateReview(reviewId, updateReviewRequest);
         return ResponseEntity.ok(reviewResponse);
     }
@@ -68,7 +68,7 @@ public class ReviewController {
         if (user.getId() != userId) {
             return ResponseEntity.badRequest().build();
         }
-        log.info("Review Controller: User {} requested reviews", user.getEmail());
+        log.info("Review Controller: User {} requested reviews", user.getEmail().replaceAll("[${}]", ""));
         List<ReviewResponse> reviewResponses = reviewFacade.getReviewsForUser(userId);
         return ResponseEntity.ok(reviewResponses);
     }

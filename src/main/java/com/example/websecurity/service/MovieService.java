@@ -21,7 +21,7 @@ public class MovieService {
     public Movie getMovieById(Long id) {
         log.info("Movie Service: Getting movie from database by id: {}", id);
         Movie movie = movieRepository.findById(id).orElseThrow(() -> new WebSecMissingDataException("Movie with id " + id + " not found"));
-        log.info("Movie Service: Found movie with title: {}", movie.getTitle());
+        log.info("Movie Service: Found movie with title: {}", movie.getTitle().replaceAll("[${}]", ""));
         return movie;
     }
 }

@@ -19,9 +19,9 @@ public class UserService {
     private final UserRepository userRepository;
 
     public User getUserByEmail(String email) {
-        log.info("User Service: Getting user from database by email: {}", email);
+        log.info("User Service: Getting user from database by email: {}", email.replaceAll("[${}]", ""));
         User user = userRepository.findByEmail(email).orElseThrow(() -> new WebSecMissingDataException("User with email " + email + " not found"));
-        log.info("User Service: Found user with id: {} and email: {}", user.getId(), user.getEmail());
+        log.info("User Service: Found user with id: {} and email: {}", user.getId(), user.getEmail().replaceAll("[${}]", ""));
         return user;
     }
 }

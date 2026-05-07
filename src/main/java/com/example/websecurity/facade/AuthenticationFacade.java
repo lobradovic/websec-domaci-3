@@ -27,7 +27,7 @@ public class AuthenticationFacade {
 
     @Transactional
     public AuthenticationResponse authenticate(@NotNull AuthenticationRequest request) {
-        log.info("Authentication Facade: Authenticating user with request: {}", request);
+        log.info("Authentication Facade: Authenticating user with request: {}", request.getEmail().replaceAll("[${}]", ""));
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getEmail(),

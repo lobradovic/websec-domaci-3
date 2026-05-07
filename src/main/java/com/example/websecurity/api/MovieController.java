@@ -33,7 +33,7 @@ public class MovieController {
             Authentication authentication
     ) {
         User user = (User) authentication.getPrincipal();
-        log.info("Movie Controller: User {} requested a movie with id {}", user.getEmail(), id);
+        log.info("Movie Controller: User {} requested a movie with id {}", user.getEmail().replaceAll("[${}]", ""), id);
         MovieResponse movieResponse = movieFacade.getMovieById(id);
         return ResponseEntity.ok(movieResponse);
     }
